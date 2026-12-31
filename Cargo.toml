@@ -1,0 +1,16 @@
+[package]
+name = "yoink"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Pengunduh video ringan berbasis terminal (YouTube, TikTok tanpa watermark, Instagram, dan lainnya)"
+
+# Sengaja tanpa dependensi supaya binary tetap kecil.
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
